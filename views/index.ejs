@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-light">
+    <div class="container py-5">
+
+      <!-- Heading -->
+      <div class="text-center mb-4">
+        <h1 class="fw-bold">URL Shortener</h1>
+        <p class="text-muted">Paste your long URL and get a short one</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card shadow-sm mb-5">
+        <div class="card-body">
+          <form action="/shortURL" method="post" class="row g-3 align-items-end">
+            <div class="col-md-9">
+              <label for="fullUrl" class="form-label">Enter URL</label>
+              <input
+                type="url"
+                name="fullUrl"
+                id="fullUrl"
+                class="form-control"
+                placeholder="Enter your long URL here..."
+                required
+              />
+            </div>
+
+            <div class="col-md-3 d-grid">
+              <button type="submit" class="btn btn-primary">
+                Shorten URL
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="mb-3">Shortened URLs</h5>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Full URL</th>
+                  <th>Short URL</th>
+                  <th>Clicks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% shortURLs.forEach((shortURL) => { %>
+                     <tr>
+                  <td>
+                    <a href="<%= shortURL.fullUrl %>" target="_blank">
+                      <%= shortURL.fullUrl %>
+                    </a>
+                  </td>
+                  <td>
+                    <a href="<%= shortURL.shortUrl %>"><%= shortURL.shortUrl %></a>
+                  </td>
+                  <td>
+                    <span class="badge bg-success"><%= shortURL.clicks  %></span>
+                  </td>
+                </tr>
+                <%}) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>
